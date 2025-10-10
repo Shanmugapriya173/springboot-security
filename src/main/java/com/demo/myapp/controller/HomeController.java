@@ -1,6 +1,5 @@
 package com.demo.myapp.controller;
 
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -8,7 +7,17 @@ import org.springframework.web.bind.annotation.RestController;
 public class HomeController {
 
     @GetMapping("/")
-    public ResponseEntity<String> sayHello() {
-        return ResponseEntity.status(200).body("Hello");
+    public String sayHello() {
+        return "Hello guest";
+    }
+
+    @GetMapping("/user")
+    public String user() {
+        return "Hello USER";
+    }
+
+    @GetMapping("/admin")
+    public String admin() {
+        return "Hello ADMIN";
     }
 }
